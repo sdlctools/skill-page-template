@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- The title and description are filled from page.json and SKILL.md: at runtime by assets/page.js, and in
+             the published copy by scripts/build.mjs, so link previews show them too. -->
+        <title>A Claude Code skill</title>
+        <meta name="description" content="" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="A Claude Code skill" />
+        <meta property="og:description" content="" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="assets/style.css" />
+        <script>
+            // The theme before the first paint: the reader's choice if they made one, else their system's.
+            document.documentElement.dataset.theme =
+                localStorage.getItem('skill-page-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        </script>
+        <script type="module" src="https://cdn.jsdelivr.net/npm/@conversationjs/element@0.1/+esm"></script>
+        <script type="module" src="assets/page.js"></script>
+    </head>
+    <body>
+        <div class="page">
+            <header class="bar">
+                <a class="brand" href="#top">
+                    <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" /><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>
+                    <span data-slot="name">Skill</span>
+                </a>
+                <nav aria-label="On this page">
+                    <ul>
+                        <li data-when="features"><a href="#features">What it does</a></li>
+                        <li><a href="#skill">The skill</a></li>
+                        <li><a href="#install">Install</a></li>
+                    </ul>
+                </nav>
+                <div class="actions">
+                    <a class="button text" data-slot="source" hidden>View source</a>
+                    <a class="button" href="#install">Install</a>
+                    <button class="icon-button" type="button" data-action="theme" aria-label="Switch to dark mode">
+                        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" /></svg>
+                        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
+                    </button>
+                </div>
+            </header>
+
+            <main id="top">
+                <div class="notice" role="alert" data-slot="notice" hidden></div>
+
+                <section class="hero" aria-labelledby="hero-heading">
+                    <div class="hero-words">
+                        <p class="eyebrow" data-slot="eyebrow">A Claude Code skill</p>
+                        <h1 id="hero-heading"><span data-slot="title">Skill</span> <span class="accent" data-slot="accent"></span></h1>
+                        <p class="lead" data-slot="text"></p>
+                        <div class="hero-actions">
+                            <a class="button large" href="#install">Install</a>
+                            <div class="copy-field">
+                                <span class="copy-label" id="quick-install-label">Install it in one line</span>
+                                <div class="copy-box">
+                                    <code data-slot="quick-install" aria-labelledby="quick-install-label"></code>
+                                    <button class="icon-button small" type="button" data-copy="quick-install" aria-label="Copy the install command">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="promises" data-slot="promises"></ul>
+                    </div>
+                    <div class="hero-picture" data-slot="player"></div>
+                </section>
+
+                <section id="features" class="section" aria-labelledby="features-heading" data-when="features">
+                    <h2 id="features-heading">What it does</h2>
+                    <ul class="cards" data-slot="features"></ul>
+                </section>
+
+                <section id="skill" class="section" aria-labelledby="skill-heading">
+                    <h2 id="skill-heading">The skill</h2>
+                    <p class="intro">Everything Claude reads when it uses it: one file, nothing hidden.</p>
+                    <figure class="window file">
+                        <figcaption class="window-bar">
+                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="window-title" data-slot="skill-path">SKILL.md</span>
+                            <span class="window-actions">
+                                <button class="button text small" type="button" data-copy="skill-source">Copy</button>
+                                <a class="button text small" data-slot="skill-download" download="SKILL.md">Download</a>
+                            </span>
+                        </figcaption>
+                        <pre class="source" tabindex="0" data-slot="skill-source"></pre>
+                        <button class="more" type="button" data-action="expand" hidden>Show the whole file</button>
+                    </figure>
+                </section>
+
+                <section id="install" class="section" aria-labelledby="install-heading">
+                    <h2 id="install-heading">Install</h2>
+                    <ol class="steps" data-slot="install"></ol>
+                    <div class="try" data-when="try">
+                        <h3>Then ask Claude</h3>
+                        <div class="prompt"><span aria-hidden="true">❯</span> <span data-slot="try"></span></div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <span data-slot="author"></span>
+                <span>Page made with <a href="https://conversationjs.dev">conversationjs</a> · <a href="https://github.com/sdlctools/skill-page-template">make yours</a></span>
+            </footer>
+        </div>
+        <div class="toast" role="status" aria-live="polite" data-slot="toast"></div>
+    </body>
+</html>

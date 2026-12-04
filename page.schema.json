@@ -1,0 +1,78 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "A skill page's words and options",
+    "description": "Every field is optional: without one, the page uses the skill's SKILL.md (its name and description) and a default.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "skill": {
+            "description": "The skill's SKILL.md, relative to the site's root.",
+            "type": "string",
+            "default": "skill/SKILL.md"
+        },
+        "conversation": {
+            "description": "The redacted Claude Code session log the hero plays, relative to the site's root.",
+            "type": "string",
+            "default": "conversation/session.jsonl"
+        },
+        "eyebrow": { "description": "The small line above the headline.", "type": "string", "default": "A Claude Code skill" },
+        "title": { "description": "The headline. Default: the skill's name.", "type": "string" },
+        "accent": { "description": "The headline's end, in the accent colour.", "type": "string" },
+        "text": { "description": "The paragraph under the headline. Default: the skill's description.", "type": "string" },
+        "promises": {
+            "description": "Up to three short claims, shown with ticks under the install command.",
+            "type": "array",
+            "items": { "type": "string" },
+            "maxItems": 3
+        },
+        "features": {
+            "description": "Up to three cards under the hero. Without them the section is left out.",
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["title", "text"],
+                "properties": { "title": { "type": "string" }, "text": { "type": "string" } }
+            }
+        },
+        "install": {
+            "description": "The install steps, each a shell command or a Claude Code command. Default: download SKILL.md from this page into ~/.claude/skills/<name>/.",
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    { "type": "string" },
+                    {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["code"],
+                        "properties": { "title": { "type": "string" }, "code": { "type": "string" } }
+                    }
+                ]
+            }
+        },
+        "try": { "description": "A prompt to try once it is installed.", "type": "string" },
+        "links": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "source": { "description": "The skill's repository: the bar's \"View source\" button.", "type": "string" },
+                "author": { "description": "The author's page, linked from the footer.", "type": "string" },
+                "authorName": { "description": "The author's name, in the footer.", "type": "string" }
+            }
+        },
+        "player": {
+            "description": "The conversation player's options.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "windowTitle": { "type": "string", "description": "The terminal window's title." },
+                "rows": { "type": "integer", "minimum": 8, "maximum": 40, "default": 18 },
+                "speed": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+                "loop": { "type": "boolean", "default": true },
+                "showThinking": { "type": "boolean", "default": false }
+            }
+        }
+    }
+}

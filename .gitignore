@@ -1,0 +1,4 @@
+_site/
+node_modules/
+# a session log before it is redacted: keep it out of the repository
+*.raw.jsonl

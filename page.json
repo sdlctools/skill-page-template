@@ -1,0 +1,33 @@
+{
+    "$schema": "./page.schema.json",
+    "skill": "skill/SKILL.md",
+    "conversation": "conversation/session.jsonl",
+    "eyebrow": "A Claude Code skill",
+    "title": "Release notes",
+    "accent": "from your commits",
+    "text": "Ask for the release notes and Claude reads the commits since your last tag, groups them by what they mean to your users, and writes the entry in your changelog's own style. It never commits or pushes.",
+    "promises": ["Reads your git history", "Keeps your changelog's style", "Never commits for you"],
+    "features": [
+        {
+            "title": "Written for users",
+            "text": "Commits are grouped by what they change for the people using your product (added, fixed, faster), not by their prefixes."
+        },
+        {
+            "title": "In your style",
+            "text": "It reads CHANGELOG.md first and follows its headings, tense, and what it leaves out, such as dependency bumps and chores."
+        },
+        {
+            "title": "Yours to release",
+            "text": "It writes the entry and shows it to you. Committing, tagging and pushing stay with you."
+        }
+    ],
+    "try": "Write the release notes for 2.4.0",
+    "links": {
+        "source": "https://github.com/sdlctools/skill-page-template"
+    },
+    "player": {
+        "windowTitle": "~/lumen — claude",
+        "rows": 18,
+        "speed": 1.25
+    }
+}

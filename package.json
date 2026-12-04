@@ -1,0 +1,14 @@
+{
+    "name": "skill-page",
+    "private": true,
+    "type": "module",
+    "description": "A landing page for a Claude Code skill, with a recorded conversation. Nothing to install: the scripts use Node alone.",
+    "scripts": {
+        "preview": "node scripts/serve.mjs",
+        "check": "node scripts/check.mjs",
+        "build": "node scripts/build.mjs _site"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}
