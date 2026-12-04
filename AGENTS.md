@@ -29,10 +29,13 @@ HTML (`index.html`, `assets/`); you shouldn't need to change it.
 
     ```sh
     npx --yes -p @conversationjs/redact@0.1 conversationjs-redact <the session's .jsonl> \
-        -o conversation/session.jsonl --mask "$HOME"
+        -o conversation/session.jsonl --mask "$HOME" --viewable-only --drop thinking
     ```
 
-    Read the summary it prints. Check the result for what masking can't know is private (see Rules), and add
+    `--viewable-only` keeps only what the player shows: a raw log also holds the user's account and organisation
+    ids, the raw API requests and backups of edited files. `--drop thinking` empties Claude's thinking, which the page
+    doesn't show; leave it out only if the user asks. Read the summary it prints (what it took out, then what it
+    masked). Check the result for what masking can't know is private (see Rules), and add
     `--mask '<pattern>'` (a JavaScript regex, repeatable) for anything the user wants hidden.
 
 3. **The words.** Fill `page.json` from the skill (see `page.schema.json`): `title` (a few words) and `accent`
@@ -61,7 +64,7 @@ HTML (`index.html`, `assets/`); you shouldn't need to change it.
 
 ## If something fails
 
-- `✗ … isn't redacted`: the committed log has something the redactor would mask. Write the masked copy again from
-  the original (step 2). If the unmasked log was already pushed, tell the user: the secrets it held must be rotated.
+- `✗ … isn't redacted`: the committed log has something the redactor would mask or take out. Write the masked copy
+  again from the original (step 2). If the unmasked log was already pushed, tell the user: the secrets it held must be rotated.
 - The page shows "This page isn't set up yet": it lists the missing file.
 - The workflow fails at `configure-pages`: Pages isn't on (step 6).
