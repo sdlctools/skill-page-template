@@ -284,6 +284,11 @@ h1 {
     overflow-wrap: anywhere;
 }
 
+/* Set by the script when each of the headline's lines fits on one (it sizes the font to make them) */
+h1.one-line > span {
+    white-space: nowrap;
+}
+
 h1 .accent {
     display: block;
     color: var(--primary);

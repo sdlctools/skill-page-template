@@ -102,6 +102,22 @@ const codeBlock = (code, key, label) => {
     return `<div class="code"><pre><code>${commandHtml(code)}</code></pre><button class="icon-button small" type="button" data-copy="${key}" aria-label="${escape(label)}">${COPY}</button></div>`;
 };
 
+/**
+ * The headline's two lines (the title, the accent) each on one line: the font shrinks until the longer fits the
+ * column. Below 28 px (a long headline on a phone) it wraps at the stylesheet's size instead.
+ */
+const MIN_HEADLINE_PX = 28;
+const fitHeadline = () => {
+    const h1 = document.querySelector('#hero-heading');
+    h1.style.fontSize = '';
+    h1.classList.add('one-line');
+    const ratio = h1.clientWidth / h1.scrollWidth;
+    if (ratio >= 1) return;
+    const size = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * ratio);
+    if (size >= MIN_HEADLINE_PX) h1.style.fontSize = `${size}px`;
+    else h1.classList.remove('one-line');
+};
+
 const setTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('conversation-player')?.setAttribute('theme', theme);
@@ -124,6 +140,7 @@ const fill = async () => {
     slot('eyebrow').textContent = words.eyebrow;
     slot('title').textContent = words.title;
     slot('accent').textContent = words.accent;
+    fitHeadline();
     slot('text').textContent = words.text;
 
     const promises = (page.promises ?? []).slice(0, 3);
@@ -215,4 +232,5 @@ document.addEventListener('click', async (event) => {
 });
 
 setTheme(document.documentElement.dataset.theme);
+new ResizeObserver(fitHeadline).observe(document.querySelector('.hero-words'));
 fill();
