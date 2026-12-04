@@ -56,19 +56,38 @@ const renderSource = (text, raw) => {
     return (raw ? `<span class="front-matter">${escape(raw.trimEnd())}</span>` : '') + body;
 };
 
-const installSteps = (page, words, skillUrl) => {
-    if (Array.isArray(page.install) && page.install.length > 0)
-        return page.install.map((step, index) =>
+/**
+ * The install: the steps, the hero's one command, and the other ways (another agent, by hand). page.json's own
+ * `install` replaces all three. By default the skills CLI (npmjs.com/package/skills) installs from the repository
+ * (`repository`, written by the Pages build): the whole skill folder. Without one (a local preview), from the
+ * SKILL.md this page serves.
+ */
+const installPlan = (page, words, skillUrl) => {
+    if (Array.isArray(page.install) && page.install.length > 0) {
+        const steps = page.install.map((step, index) =>
             typeof step === 'string' ? { title: index === 0 ? 'Add it to Claude Code' : `Step ${index + 1}`, code: step } : step,
         );
-    const name = /^[\w.-]+$/.test(words.name) ? words.name : 'skill';
-    return [
-        {
-            title: 'Add it to your skills',
-            code: `mkdir -p ~/.claude/skills/${name} && curl -fsSL ${skillUrl} -o ~/.claude/skills/${name}/SKILL.md`,
+        return { steps, quick: steps[0].code };
+    }
+    const repository = typeof page.repository === 'string' && /^[\w.-]+\/[\w.-]+$/.test(page.repository) ? page.repository : undefined;
+    const source = repository ?? skillUrl;
+    const target = `<code>~/.claude/skills/${escape(/^[\w.-]+$/.test(words.name) ? words.name : '<name>')}/</code>`;
+    const folder = (page.skill ?? DEFAULT_SKILL).replace(/\/?SKILL\.md$/, '');
+    const byHand = repository
+        ? `By hand: copy the repository's <a href="https://github.com/${repository}/tree/HEAD/${escape(folder)}"><code>${escape(folder)}/</code></a> folder to ${target}.`
+        : `By hand: save the skill's file (Download, above) in ${target}.`;
+    return {
+        steps: [
+            { title: 'Add it to Claude Code', code: `npx skills add ${source} -g -a claude-code` },
+            { title: 'Start Claude Code', code: 'claude' },
+        ],
+        quick: `npx skills add ${source}`,
+        other: {
+            code: `npx skills add ${source}`,
+            text: 'Another agent, or only this project? Without the flags, the command asks which agents and where:',
+            byHand,
         },
-        { title: 'Start Claude Code', code: 'claude' },
-    ];
+    };
 };
 
 const codeBlock = (code, key, label) => {
@@ -112,6 +131,10 @@ const fill = async () => {
     if (page.links?.source) {
         slot('source').href = page.links.source;
         slot('source').hidden = false;
+        slot('source').setAttribute('aria-label', 'View source');
+        // The GitHub mark only for a repository on GitHub
+        // (an <svg> has no hidden property: the attribute itself)
+        slot('source').querySelector('.github').toggleAttribute('hidden', !/^https:\/\/(www\.)?github\.com\//.test(page.links.source));
     }
     if (page.links?.authorName) {
         slot('author').innerHTML = page.links.author
@@ -130,13 +153,15 @@ const fill = async () => {
     more.hidden = source.scrollHeight <= source.clientHeight + 4;
 
     // Install
-    const steps = installSteps(page, words, skillUrl);
-    copies.set('quick-install', steps[0].code);
-    slot('quick-install').textContent = steps[0].code.split('\n')[0];
-    slot('quick-install').title = steps[0].code;
+    const { steps, quick, other } = installPlan(page, words, skillUrl);
+    copies.set('quick-install', quick);
+    slot('quick-install').textContent = quick.split('\n')[0];
+    slot('quick-install').title = quick;
     slot('install').innerHTML = steps
         .map((step, i) => `<li><h3>${escape(step.title ?? `Step ${i + 1}`)}</h3>${codeBlock(step.code, `install-${i}`, `Copy step ${i + 1}`)}</li>`)
         .join('');
+    slot('install-other').hidden = !other;
+    if (other) slot('install-other').innerHTML = `<p>${other.text}</p>${codeBlock(other.code, 'install-other', 'Copy the command')}<p>${other.byHand}</p>`;
     document.querySelector('[data-when="try"]').hidden = !page.try;
     slot('try').textContent = page.try ?? '';
 

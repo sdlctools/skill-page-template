@@ -169,6 +169,16 @@ pre {
     filter: none;
 }
 
+.button.source {
+    gap: 8px;
+}
+
+.button.source svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
 .button.small {
     min-height: 28px;
     padding: 4px 10px;
@@ -319,13 +329,14 @@ h1 .accent {
     background: color-mix(in srgb, var(--surface) 60%, transparent);
 }
 
+/* The whole command, wrapped: a cut-off command can't be read or checked before it is run */
 .copy-box code {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
+    padding: 6px 0;
     font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
 }
 
 .promises {
@@ -543,8 +554,22 @@ h3 {
     min-width: 0;
     margin: 0;
     padding-top: 4px;
-    overflow-x: auto;
     font-size: 13.5px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.install-other {
+    margin-top: 24px;
+    color: var(--text-2);
+}
+
+.install-other p {
+    margin: 0 0 10px;
+}
+
+.install-other .code + p {
+    margin-top: 14px;
 }
 
 .try {
@@ -640,7 +665,16 @@ h3 {
         max-width: none;
     }
 
-    .bar .actions .button.text {
+    /* On a phone the source link keeps its GitHub mark alone (or goes, without one) */
+    .bar .actions .button.source .label {
         display: none;
+    }
+
+    .bar .actions .button.source:not(:has(.github:not([hidden]))) {
+        display: none;
+    }
+
+    .bar .actions .button.source {
+        padding: 6px 10px;
     }
 }
