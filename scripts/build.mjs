@@ -32,4 +32,5 @@ writeFileSync(join(out, 'index.html'), html);
 const repository = page.repository ?? process.env.GITHUB_REPOSITORY;
 if (repository && !page.repository) writeFileSync(join(out, 'page.json'), `${JSON.stringify({ ...page, repository }, null, 4)}\n`);
 
-console.log(`✓ ${out}/: "${words.documentTitle}"${repository ? `, installed from ${repository}` : ''}`);
+const from = page.installFrom ?? repository;
+console.log(`✓ ${out}/: "${words.documentTitle}"${from ? `, installed from ${from}` : ''}`);

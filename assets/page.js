@@ -58,8 +58,9 @@ const renderSource = (text, raw) => {
 
 /**
  * The install: the steps, the hero's one command, and the other ways (another agent, by hand). page.json's own
- * `install` replaces all three. By default the skills CLI (npmjs.com/package/skills) installs from the repository
- * (`repository`, written by the Pages build): the whole skill folder. Without one (a local preview), from the
+ * `install` replaces all three. By default the skills CLI (npmjs.com/package/skills) installs from `installFrom` if
+ * set (a website that lists the skill, say), else from the repository (`repository`, written by the Pages build):
+ * the whole skill folder. Without either (a local preview), from the
  * SKILL.md this page serves.
  */
 const installPlan = (page, words, skillUrl) => {
@@ -69,8 +70,11 @@ const installPlan = (page, words, skillUrl) => {
         );
         return { steps, quick: steps[0].code };
     }
-    const repository = typeof page.repository === 'string' && /^[\w.-]+\/[\w.-]+$/.test(page.repository) ? page.repository : undefined;
-    const source = repository ?? skillUrl;
+    const isRepository = (value) => typeof value === 'string' && /^[\w.-]+\/[\w.-]+$/.test(value);
+    // Anything `npx skills add` takes, one word: owner/repo, a website (example.com), an address
+    const installFrom = typeof page.installFrom === 'string' && /^[^\s'"`<>;&|$]+$/.test(page.installFrom) ? page.installFrom : undefined;
+    const repository = installFrom ? (isRepository(installFrom) ? installFrom : undefined) : isRepository(page.repository) ? page.repository : undefined;
+    const source = installFrom ?? repository ?? skillUrl;
     const target = `<code>~/.claude/skills/${escape(/^[\w.-]+$/.test(words.name) ? words.name : '<name>')}/</code>`;
     const folder = (page.skill ?? DEFAULT_SKILL).replace(/\/?SKILL\.md$/, '');
     const byHand = repository
@@ -90,9 +94,28 @@ const installPlan = (page, words, skillUrl) => {
     };
 };
 
+/** A command for display: each word kept whole (a line breaks between words, not at a word's hyphen or slash). */
+const commandHtml = (code) => code.replace(/\S+/g, (word) => `<span class="word">${escape(word)}</span>`);
+
 const codeBlock = (code, key, label) => {
     copies.set(key, code);
-    return `<div class="code"><pre><code>${escape(code)}</code></pre><button class="icon-button small" type="button" data-copy="${key}" aria-label="${escape(label)}">${COPY}</button></div>`;
+    return `<div class="code"><pre><code>${commandHtml(code)}</code></pre><button class="icon-button small" type="button" data-copy="${key}" aria-label="${escape(label)}">${COPY}</button></div>`;
+};
+
+/**
+ * The headline's two lines (the title, the accent) each on one line: the font shrinks until the longer fits the
+ * column. Below 28 px (a long headline on a phone) it wraps at the stylesheet's size instead.
+ */
+const MIN_HEADLINE_PX = 28;
+const fitHeadline = () => {
+    const h1 = document.querySelector('#hero-heading');
+    h1.style.fontSize = '';
+    h1.classList.add('one-line');
+    const ratio = h1.clientWidth / h1.scrollWidth;
+    if (ratio >= 1) return;
+    const size = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * ratio);
+    if (size >= MIN_HEADLINE_PX) h1.style.fontSize = `${size}px`;
+    else h1.classList.remove('one-line');
 };
 
 const setTheme = (theme) => {
@@ -115,8 +138,10 @@ const fill = async () => {
     document.querySelector('meta[name="description"]').content = words.description;
     slot('name').textContent = words.name;
     slot('eyebrow').textContent = words.eyebrow;
+    slot('eyebrow').hidden = words.eyebrow === '';
     slot('title').textContent = words.title;
     slot('accent').textContent = words.accent;
+    fitHeadline();
     slot('text').textContent = words.text;
 
     const promises = (page.promises ?? []).slice(0, 3);
@@ -155,7 +180,7 @@ const fill = async () => {
     // Install
     const { steps, quick, other } = installPlan(page, words, skillUrl);
     copies.set('quick-install', quick);
-    slot('quick-install').textContent = quick.split('\n')[0];
+    slot('quick-install').innerHTML = commandHtml(quick.split('\n')[0]);
     slot('quick-install').title = quick;
     slot('install').innerHTML = steps
         .map((step, i) => `<li><h3>${escape(step.title ?? `Step ${i + 1}`)}</h3>${codeBlock(step.code, `install-${i}`, `Copy step ${i + 1}`)}</li>`)
@@ -208,4 +233,5 @@ document.addEventListener('click', async (event) => {
 });
 
 setTheme(document.documentElement.dataset.theme);
+new ResizeObserver(fitHeadline).observe(document.querySelector('.hero-words'));
 fill();

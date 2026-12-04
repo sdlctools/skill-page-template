@@ -44,7 +44,8 @@ HTML (`index.html`, `assets/`); you shouldn't need to change it.
    ideally the one from the conversation), `links.source` (the skill's repository, if it has one), and
    `player.windowTitle` (for example `~/<project> — claude`). Write like the skill's author would; show the user
    the headline and promises. Leave `install` out: the page installs the whole `skill/` folder from this repository
-   with `npx skills add <owner>/<repo>` (the Pages workflow fills in the repository).
+   with `npx skills add <owner>/<repo>` (the Pages workflow fills in the repository). If the skill is published
+   elsewhere (a website that lists it, another repository), set `installFrom` to that instead.
 
 4. **Check it.** `npm run check` must print `✓ Ready to publish`. `npm run preview` serves the page at
    http://localhost:8000/; open it (or ask the user to) and confirm the conversation plays and nothing says the page

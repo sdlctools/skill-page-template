@@ -16,7 +16,7 @@
             "type": "string",
             "default": "conversation/session.jsonl"
         },
-        "eyebrow": { "description": "The small line above the headline.", "type": "string", "default": "A Claude Code skill" },
+        "eyebrow": { "description": "The small line above the headline. An empty string leaves it out.", "type": "string", "default": "A Claude Code skill" },
         "title": { "description": "The headline. Default: the skill's name.", "type": "string" },
         "accent": { "description": "The headline's end, in the accent colour.", "type": "string" },
         "text": { "description": "The paragraph under the headline. Default: the skill's description.", "type": "string" },
@@ -41,6 +41,11 @@
             "description": "The GitHub repository the skill installs from, as owner/repo: `npx skills add <owner>/<repo>` installs its skill folder. Default: the repository the Pages workflow publishes from. Without one (a local preview), the install downloads SKILL.md from this page.",
             "type": "string",
             "pattern": "^[\\w.-]+/[\\w.-]+$"
+        },
+        "installFrom": {
+            "description": "What `npx skills add` installs from, when not this page's repository: a website that lists the skill in /.well-known/agent-skills/index.json (example.com), another repository (owner/repo), or a SKILL.md address.",
+            "type": "string",
+            "pattern": "^[^\\s'\"`<>;&|$]+$"
         },
         "install": {
             "description": "The install steps, each a shell command or a Claude Code command. Default: `npx skills add <repository> -g -a claude-code`, then `claude`.",
