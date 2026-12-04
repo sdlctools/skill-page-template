@@ -336,6 +336,13 @@ h1 .accent {
     padding: 6px 0;
     font-size: 13px;
     line-height: 1.45;
+}
+
+/* A command's words stay whole on a line, unless one is wider than the line (a long address) */
+.copy-box .word,
+.code .word {
+    display: inline-block;
+    max-width: 100%;
     overflow-wrap: anywhere;
 }
 

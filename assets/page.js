@@ -90,9 +90,12 @@ const installPlan = (page, words, skillUrl) => {
     };
 };
 
+/** A command for display: each word kept whole (a line breaks between words, not at a word's hyphen or slash). */
+const commandHtml = (code) => code.replace(/\S+/g, (word) => `<span class="word">${escape(word)}</span>`);
+
 const codeBlock = (code, key, label) => {
     copies.set(key, code);
-    return `<div class="code"><pre><code>${escape(code)}</code></pre><button class="icon-button small" type="button" data-copy="${key}" aria-label="${escape(label)}">${COPY}</button></div>`;
+    return `<div class="code"><pre><code>${commandHtml(code)}</code></pre><button class="icon-button small" type="button" data-copy="${key}" aria-label="${escape(label)}">${COPY}</button></div>`;
 };
 
 const setTheme = (theme) => {
@@ -155,7 +158,7 @@ const fill = async () => {
     // Install
     const { steps, quick, other } = installPlan(page, words, skillUrl);
     copies.set('quick-install', quick);
-    slot('quick-install').textContent = quick.split('\n')[0];
+    slot('quick-install').innerHTML = commandHtml(quick.split('\n')[0]);
     slot('quick-install').title = quick;
     slot('install').innerHTML = steps
         .map((step, i) => `<li><h3>${escape(step.title ?? `Step ${i + 1}`)}</h3>${codeBlock(step.code, `install-${i}`, `Copy step ${i + 1}`)}</li>`)
