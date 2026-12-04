@@ -138,6 +138,7 @@ const fill = async () => {
     document.querySelector('meta[name="description"]').content = words.description;
     slot('name').textContent = words.name;
     slot('eyebrow').textContent = words.eyebrow;
+    slot('eyebrow').hidden = words.eyebrow === '';
     slot('title').textContent = words.title;
     slot('accent').textContent = words.accent;
     fitHeadline();

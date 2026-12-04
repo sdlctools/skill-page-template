@@ -16,7 +16,7 @@
             "type": "string",
             "default": "conversation/session.jsonl"
         },
-        "eyebrow": { "description": "The small line above the headline.", "type": "string", "default": "A Claude Code skill" },
+        "eyebrow": { "description": "The small line above the headline. An empty string leaves it out.", "type": "string", "default": "A Claude Code skill" },
         "title": { "description": "The headline. Default: the skill's name.", "type": "string" },
         "accent": { "description": "The headline's end, in the accent colour.", "type": "string" },
         "text": { "description": "The paragraph under the headline. Default: the skill's description.", "type": "string" },
