@@ -43,8 +43,8 @@ HTML (`index.html`, `assets/`); you shouldn't need to change it.
    `promises` (four words or so each), three `features` (`title` and `text`), `try` (a prompt that triggers the skill,
    ideally the one from the conversation), `links.source` (the skill's repository, if it has one), and
    `player.windowTitle` (for example `~/<project> — claude`). Write like the skill's author would; show the user
-   the headline and promises. If the skill has files other than `SKILL.md`, set `install` (the default only downloads
-   `SKILL.md`).
+   the headline and promises. Leave `install` out: the page installs the whole `skill/` folder from this repository
+   with `npx skills add <owner>/<repo>` (the Pages workflow fills in the repository).
 
 4. **Check it.** `npm run check` must print `✓ Ready to publish`. `npm run preview` serves the page at
    http://localhost:8000/; open it (or ask the user to) and confirm the conversation plays and nothing says the page

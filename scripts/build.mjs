@@ -26,4 +26,10 @@ const html = readFileSync(join(out, 'index.html'), 'utf8')
     .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${attr(words.documentTitle)}" />`)
     .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${attr(words.description)}" />`);
 writeFileSync(join(out, 'index.html'), html);
-console.log(`✓ ${out}/: "${words.documentTitle}"`);
+
+// The repository, so the install command is `npx skills add <owner>/<repo>`: GitHub Actions knows it, the page
+// itself doesn't (on a custom domain its address doesn't say). page.json's own `repository` wins.
+const repository = page.repository ?? process.env.GITHUB_REPOSITORY;
+if (repository && !page.repository) writeFileSync(join(out, 'page.json'), `${JSON.stringify({ ...page, repository }, null, 4)}\n`);
+
+console.log(`✓ ${out}/: "${words.documentTitle}"${repository ? `, installed from ${repository}` : ''}`);

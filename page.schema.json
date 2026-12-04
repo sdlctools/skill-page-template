@@ -37,8 +37,13 @@
                 "properties": { "title": { "type": "string" }, "text": { "type": "string" } }
             }
         },
+        "repository": {
+            "description": "The GitHub repository the skill installs from, as owner/repo: `npx skills add <owner>/<repo>` installs its skill folder. Default: the repository the Pages workflow publishes from. Without one (a local preview), the install downloads SKILL.md from this page.",
+            "type": "string",
+            "pattern": "^[\\w.-]+/[\\w.-]+$"
+        },
         "install": {
-            "description": "The install steps, each a shell command or a Claude Code command. Default: download SKILL.md from this page into ~/.claude/skills/<name>/.",
+            "description": "The install steps, each a shell command or a Claude Code command. Default: `npx skills add <repository> -g -a claude-code`, then `claude`.",
             "type": "array",
             "items": {
                 "oneOf": [

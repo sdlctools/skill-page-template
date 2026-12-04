@@ -51,12 +51,12 @@ Open your copy of this repository in Claude Code (or another coding agent) and s
 | The hero      | `page.json`'s `title`, `accent`, `text` (else the skill's `name` and `description`), and the conversation |
 | What it does  | `page.json`'s `features` (left out without them)                                                  |
 | The skill     | `SKILL.md`, as a file, with Copy and Download                                                     |
-| Install       | `page.json`'s `install`; by default `npx skills add <your page>/skill/SKILL.md -g -a claude-code` |
+| Install       | `npx skills add <owner>/<repo> -g -a claude-code` (Claude Code), `npx skills add <owner>/<repo>` (it asks which agents), and by hand; or `page.json`'s `install` |
 
-**Your skill has more files than `SKILL.md`?** The default install (the [`skills`](https://www.npmjs.com/package/skills)
-CLI, Node 22.20 or later) only fetches `SKILL.md`: set `install` in
-`page.json` to your own steps (for example `git clone` of your skill's repository, or a plugin marketplace's
-`/plugin install`).
+**How it installs:** the [`skills`](https://www.npmjs.com/package/skills) CLI (Node 22.20 or later) installs your
+`skill/` folder from this repository, every file in it; the Pages workflow writes the repository's name into the
+published `page.json` (`repository`; set it yourself if the skill lives in another repository). Your own steps instead
+(a plugin marketplace's `/plugin install`, say): set `install` in `page.json`.
 
 **Make it yours:** the colours are at the top of [`assets/style.css`](assets/style.css) (`--primary`); the layout is
 [`index.html`](index.html). The workflow publishes whatever is in the repository except `scripts/`, the docs and
