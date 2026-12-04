@@ -28,11 +28,14 @@ Open your copy of this repository in Claude Code (or another coding agent) and s
 
     ```sh
     npx --yes -p @conversationjs/redact@0.1 conversationjs-redact ~/.claude/projects/<project>/<session>.jsonl \
-        -o conversation/session.jsonl --mask "$HOME"
+        -o conversation/session.jsonl --mask "$HOME" --viewable-only --drop thinking
     ```
 
-    It masks keys, tokens and passwords (`--mask` adds your own patterns: here your home folder). **Read the result
-    before you push:** masking is best effort, and the conversation is public once it is on the page.
+    It masks keys, tokens and passwords (`--mask` adds your own patterns: here your home folder). A log also holds
+    what the conversation never shows: your account and organisation ids, the raw API requests, backups of edited
+    files. `--viewable-only` keeps only what the player shows, and `--drop thinking` empties Claude's thinking.
+    **Read the result before you push:** masking is best effort, and the conversation is public once it is on the
+    page.
 
 4. **Say what it does** in [`page.json`](page.json): the headline, three promises, three features, a prompt to try.
    Every field is optional; [`page.schema.json`](page.schema.json) lists them. Without it, the page uses your
