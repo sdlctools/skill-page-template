@@ -56,17 +56,14 @@ const renderSource = (text, raw) => {
     return (raw ? `<span class="front-matter">${escape(raw.trimEnd())}</span>` : '') + body;
 };
 
-const installSteps = (page, words, skillUrl) => {
+const installSteps = (page, skillUrl) => {
     if (Array.isArray(page.install) && page.install.length > 0)
         return page.install.map((step, index) =>
             typeof step === 'string' ? { title: index === 0 ? 'Add it to Claude Code' : `Step ${index + 1}`, code: step } : step,
         );
-    const name = /^[\w.-]+$/.test(words.name) ? words.name : 'skill';
+    // The skills CLI (npmjs.com/package/skills) downloads the SKILL.md this page serves into ~/.claude/skills/<name>/.
     return [
-        {
-            title: 'Add it to your skills',
-            code: `mkdir -p ~/.claude/skills/${name} && curl -fsSL ${skillUrl} -o ~/.claude/skills/${name}/SKILL.md`,
-        },
+        { title: 'Add it to Claude Code', code: `npx skills add ${skillUrl} -g -a claude-code` },
         { title: 'Start Claude Code', code: 'claude' },
     ];
 };
@@ -134,7 +131,7 @@ const fill = async () => {
     more.hidden = source.scrollHeight <= source.clientHeight + 4;
 
     // Install
-    const steps = installSteps(page, words, skillUrl);
+    const steps = installSteps(page, skillUrl);
     copies.set('quick-install', steps[0].code);
     slot('quick-install').textContent = steps[0].code.split('\n')[0];
     slot('quick-install').title = steps[0].code;

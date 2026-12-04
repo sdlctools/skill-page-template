@@ -51,9 +51,10 @@ Open your copy of this repository in Claude Code (or another coding agent) and s
 | The hero      | `page.json`'s `title`, `accent`, `text` (else the skill's `name` and `description`), and the conversation |
 | What it does  | `page.json`'s `features` (left out without them)                                                  |
 | The skill     | `SKILL.md`, as a file, with Copy and Download                                                     |
-| Install       | `page.json`'s `install`; by default a command that downloads `SKILL.md` from your page itself     |
+| Install       | `page.json`'s `install`; by default `npx skills add <your page>/skill/SKILL.md -g -a claude-code` |
 
-**Your skill has more files than `SKILL.md`?** The default install only fetches `SKILL.md`: set `install` in
+**Your skill has more files than `SKILL.md`?** The default install (the [`skills`](https://www.npmjs.com/package/skills)
+CLI, Node 22.20 or later) only fetches `SKILL.md`: set `install` in
 `page.json` to your own steps (for example `git clone` of your skill's repository, or a plugin marketplace's
 `/plugin install`).
 

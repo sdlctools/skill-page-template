@@ -329,13 +329,14 @@ h1 .accent {
     background: color-mix(in srgb, var(--surface) 60%, transparent);
 }
 
+/* The whole command, wrapped: a cut-off command can't be read or checked before it is run */
 .copy-box code {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
+    padding: 6px 0;
     font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
 }
 
 .promises {
