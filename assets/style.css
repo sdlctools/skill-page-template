@@ -169,6 +169,16 @@ pre {
     filter: none;
 }
 
+.button.source {
+    gap: 8px;
+}
+
+.button.source svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
 .button.small {
     min-height: 28px;
     padding: 4px 10px;
@@ -640,7 +650,16 @@ h3 {
         max-width: none;
     }
 
-    .bar .actions .button.text {
+    /* On a phone the source link keeps its GitHub mark alone (or goes, without one) */
+    .bar .actions .button.source .label {
         display: none;
+    }
+
+    .bar .actions .button.source:not(:has(.github:not([hidden]))) {
+        display: none;
+    }
+
+    .bar .actions .button.source {
+        padding: 6px 10px;
     }
 }

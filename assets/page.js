@@ -112,6 +112,10 @@ const fill = async () => {
     if (page.links?.source) {
         slot('source').href = page.links.source;
         slot('source').hidden = false;
+        slot('source').setAttribute('aria-label', 'View source');
+        // The GitHub mark only for a repository on GitHub
+        // (an <svg> has no hidden property: the attribute itself)
+        slot('source').querySelector('.github').toggleAttribute('hidden', !/^https:\/\/(www\.)?github\.com\//.test(page.links.source));
     }
     if (page.links?.authorName) {
         slot('author').innerHTML = page.links.author
