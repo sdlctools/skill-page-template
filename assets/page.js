@@ -58,8 +58,9 @@ const renderSource = (text, raw) => {
 
 /**
  * The install: the steps, the hero's one command, and the other ways (another agent, by hand). page.json's own
- * `install` replaces all three. By default the skills CLI (npmjs.com/package/skills) installs from the repository
- * (`repository`, written by the Pages build): the whole skill folder. Without one (a local preview), from the
+ * `install` replaces all three. By default the skills CLI (npmjs.com/package/skills) installs from `installFrom` if
+ * set (a website that lists the skill, say), else from the repository (`repository`, written by the Pages build):
+ * the whole skill folder. Without either (a local preview), from the
  * SKILL.md this page serves.
  */
 const installPlan = (page, words, skillUrl) => {
@@ -69,8 +70,11 @@ const installPlan = (page, words, skillUrl) => {
         );
         return { steps, quick: steps[0].code };
     }
-    const repository = typeof page.repository === 'string' && /^[\w.-]+\/[\w.-]+$/.test(page.repository) ? page.repository : undefined;
-    const source = repository ?? skillUrl;
+    const isRepository = (value) => typeof value === 'string' && /^[\w.-]+\/[\w.-]+$/.test(value);
+    // Anything `npx skills add` takes, one word: owner/repo, a website (example.com), an address
+    const installFrom = typeof page.installFrom === 'string' && /^[^\s'"`<>;&|$]+$/.test(page.installFrom) ? page.installFrom : undefined;
+    const repository = installFrom ? (isRepository(installFrom) ? installFrom : undefined) : isRepository(page.repository) ? page.repository : undefined;
+    const source = installFrom ?? repository ?? skillUrl;
     const target = `<code>~/.claude/skills/${escape(/^[\w.-]+$/.test(words.name) ? words.name : '<name>')}/</code>`;
     const folder = (page.skill ?? DEFAULT_SKILL).replace(/\/?SKILL\.md$/, '');
     const byHand = repository

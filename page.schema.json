@@ -42,6 +42,11 @@
             "type": "string",
             "pattern": "^[\\w.-]+/[\\w.-]+$"
         },
+        "installFrom": {
+            "description": "What `npx skills add` installs from, when not this page's repository: a website that lists the skill in /.well-known/agent-skills/index.json (example.com), another repository (owner/repo), or a SKILL.md address.",
+            "type": "string",
+            "pattern": "^[^\\s'\"`<>;&|$]+$"
+        },
         "install": {
             "description": "The install steps, each a shell command or a Claude Code command. Default: `npx skills add <repository> -g -a claude-code`, then `claude`.",
             "type": "array",
